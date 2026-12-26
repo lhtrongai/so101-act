@@ -6,15 +6,22 @@ distractor. This repo tells what happened on the real arm, including what went w
 every step to the data, picture or script behind it. Training and control use
 [LeRobot](https://github.com/huggingface/lerobot).
 
-[![SO-101 arm picking the red hexagon and dropping it into the box, 4x speed](docs/demo_4x.webp)](docs/demo_4x.mp4)
+[![SO-101 arm picking the red hexagon and dropping it into the box, 4x speed](docs/demo_4x.webp)](docs/demo_4x.mp4?raw=true)
 
 *ACT policy on a real SO-101 arm: 20/20 successes on a fixed 20-trial test. Video: example runs
-from the test positions, at 4x speed ([sharper copy](docs/demo_4x.mp4), [real-time version, 21 MB download](docs/demo_realtime.mp4?raw=true)).*
+from the test positions, at 4x speed ([sharper copy](docs/demo_4x.mp4?raw=true), [real-time version](docs/demo_realtime.mp4?raw=true)).*
 
-**Main lesson.** While collecting demonstrations, record the position of everything in the scene: table,
-camera, arm base, clamp. I did not write down where the table stood. It shifted before the first
-test, and much of the later work was spent finding out what had moved. The clamp of the arm was
-also loose, which made one 20-trial result impossible to interpret.
+**What I learned**
+
+1. **The setup is part of the experiment, so measure and log it, from the first demonstration on.** It
+   changed twice without my noticing: a little between the two recording sessions, and more before the
+   November test. That test has no picture of the arm base and no exact time, so its 3 failures can no
+   longer be explained. In December, pictures before and after the sessions showed that the arm base
+   had turned.
+2. **20 trials are few.** 17/20 and 20/20 look different, but chance alone could explain the gap
+   (Fisher's exact test, p = 0.23).
+3. **Find the cause before retraining.** I trained a second policy to fix a camera shift. The original
+   policy later scored 20/20 with nearly the same shift still there.
 
 ## Results
 
@@ -41,14 +48,15 @@ and 19. Several grasps in that session, failed or not, landed slightly to the ri
 
 ### 2. First suspect: the table had moved
 
-The table had shifted since data collection, and I had not recorded its position. In the front
-camera the whole scene now appeared about 13-25 px away from where the policy had learned to see it.
+The demonstrations were recorded in two sessions, and the front view already differed by about 5 px
+between them (episodes 0-44 and 45-71). Before the test the table had shifted further, and I had not
+recorded its position. In the front camera the whole scene now appeared about 13-25 px away from where the policy had learned to see it.
 
 ![The white square and the box appear twice in the overlay](docs/evidence/camera_shift_2026-11-13.jpg)
 
 Shifting the recorded front images by 20 px in software raised the base-joint error from 1.20 to
-2.25 degrees, so the policy does depend on where the scene sits in the image. This makes the shift a
-suspect, not the proven cause. It has evidence against it too: with the camera view lined up with the
+2.25 degrees, so the policy does depend on where the scene sits in the image. That made the shift
+the first suspect. The real arm did not confirm it: with the camera view lined up with the
 recordings again, the policy passed the 3 trials that were scored, but looked worse in repeated informal
 tries, so that run was never finished.
 
@@ -56,7 +64,9 @@ tries, so that run was never finished.
 was not noted) and [offline_eval_original.txt](results/offline_eval_original.txt), produced by
 [offline_eval.py](src/so101_act/offline_eval.py) on 5 recorded training episodes, and the 3 scored
 trials in [trials_camera_aligned_unfinished.csv](results/trials_camera_aligned_unfinished.csv). The
-informal tries were not logged.*
+informal tries were not logged. The 5 px step between the recording sessions can be measured on the
+[dataset](https://huggingface.co/datasets/tronghle/so101_pick_red_trimmed) with
+`so101-camera sessions --repo-id tronghle/so101_pick_red_trimmed`; its output was not saved here.*
 
 ### 3. An attempt to fix it: image augmentation
 
@@ -88,8 +98,13 @@ behaviour I already knew. It passed all 20 trials.
 
 ![Arm base in November, in December before the run, and both overlaid](docs/evidence/base_alignment_before_20of20.jpg)
 
-*Evidence: the picture above and the `100000_2026-12-26` rows in
-[trials_pick_red.csv](results/trials_pick_red.csv).*
+The camera view was still about 19 px off the recordings during this session. So the shift alone does
+not explain the failures in November.
+
+![The scene during data collection, before the 20/20 run, and both overlaid](docs/evidence/view_shift_before_20of20.jpg)
+
+*Evidence: the two pictures above (the shift is measured by matching the wood grain of the table) and
+the `100000_2026-12-26` rows in [trials_pick_red.csv](results/trials_pick_red.csv).*
 
 ### 6. Augmentation policy, full test: 15/20, but the base had turned
 
@@ -129,9 +144,9 @@ PYTHONPATH=src python -m so101_act.base_check --ref docs/evidence/front_1849_bef
 
 ## What is still not known
 
-- **Why November gave 17/20 and December 20/20.** The shifted table and a loose clamp are both
-  possible; so is chance, since the two intervals overlap. No picture shows the base during the
-  November test.
+- **Why November gave 17/20 and December 20/20.** The view shift alone does not explain it, since it
+  was there in both. A loose clamp is possible, but no picture shows the base during the November
+  test. Chance is possible too.
 - **Whether augmentation helps or hurts on the real arm.** That needs both policies tested with the
   base fixed.
 
@@ -143,8 +158,8 @@ PYTHONPATH=src python -m so101_act.base_check --ref docs/evidence/front_1849_bef
 - Low training loss is not success on the arm: keep several checkpoints and pick by real trials.
 - Measure the training bottleneck before choosing a GPU (`data_s` against `updt_s` in the log).
 - Look at every camera image before a session; indices change when cables are replugged.
-- Record the position of every object in the scene during data collection, with a reference picture
-  and marks on the table and floor: table, tripod, arm base, clamp, box and start square.
+- Before every session, recording sessions included, compare the scene with a reference picture:
+  table, tripod, arm base, clamp, box and start square. Mark their positions on the table and floor.
 - Do not move the table or the tripod between recording and evaluation.
 - Clamp the arm base at two points so it cannot turn, and compare a picture of the base with a
   reference before and after every block of trials.
