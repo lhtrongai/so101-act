@@ -19,23 +19,43 @@ checkpoint,trial,red_cell,black_cell,red_pose,success,notes
 100000_camera_shifted,18,9,7,tilted,1,
 100000_camera_shifted,19,4,1,stand,0,The red object was pushed outside the white border after the first grasp
 100000_camera_shifted,20,6,9,lying,1,
-aug_camera_shifted,1,1,5,stand,,
-aug_camera_shifted,2,2,6,lying,,
-aug_camera_shifted,3,3,7,tilted,,
-aug_camera_shifted,4,4,8,stand,,
-aug_camera_shifted,5,5,9,lying,,
-aug_camera_shifted,6,6,1,tilted,,
-aug_camera_shifted,7,7,2,stand,,
-aug_camera_shifted,8,8,3,lying,,
-aug_camera_shifted,9,9,4,tilted,,
-aug_camera_shifted,10,1,8,stand,,
-aug_camera_shifted,11,2,9,lying,,
-aug_camera_shifted,12,3,1,tilted,,
-aug_camera_shifted,13,4,2,stand,,
-aug_camera_shifted,14,5,3,lying,,
-aug_camera_shifted,15,6,4,tilted,,
-aug_camera_shifted,16,7,5,stand,,
-aug_camera_shifted,17,8,6,lying,,
-aug_camera_shifted,18,9,7,tilted,,
-aug_camera_shifted,19,4,1,stand,,
-aug_camera_shifted,20,6,9,lying,,
+100000_2026-12-26,1,1,5,stand,1,
+100000_2026-12-26,2,2,6,lying,1,
+100000_2026-12-26,3,3,7,tilted,1,
+100000_2026-12-26,4,4,8,stand,1,
+100000_2026-12-26,5,5,9,lying,1,
+100000_2026-12-26,6,6,1,tilted,1,
+100000_2026-12-26,7,7,2,stand,1,
+100000_2026-12-26,8,8,3,lying,1,
+100000_2026-12-26,9,9,4,tilted,1,
+100000_2026-12-26,10,1,8,stand,1,
+100000_2026-12-26,11,2,9,lying,1,
+100000_2026-12-26,12,3,1,tilted,1,filmed
+100000_2026-12-26,13,4,2,stand,1,filmed
+100000_2026-12-26,14,5,3,lying,1,filmed
+100000_2026-12-26,15,6,4,tilted,1,filmed
+100000_2026-12-26,16,7,5,stand,1,filmed
+100000_2026-12-26,17,8,6,lying,1,filmed
+100000_2026-12-26,18,9,7,tilted,1,filmed
+100000_2026-12-26,19,4,1,stand,1,filmed
+100000_2026-12-26,20,6,9,lying,1,filmed
+aug_100000_2026-12-26_base_rotated,1,1,5,stand,1,
+aug_100000_2026-12-26_base_rotated,2,2,6,lying,1,
+aug_100000_2026-12-26_base_rotated,3,3,7,tilted,1,
+aug_100000_2026-12-26_base_rotated,4,4,8,stand,0,"Missed, regrasped, pushed the red piece out of the area it can grasp; side not recorded"
+aug_100000_2026-12-26_base_rotated,5,5,9,lying,1,
+aug_100000_2026-12-26_base_rotated,6,6,1,tilted,1,
+aug_100000_2026-12-26_base_rotated,7,7,2,stand,0,"Missed, regrasped, pushed the red piece out of the area it can grasp; side not recorded"
+aug_100000_2026-12-26_base_rotated,8,8,3,lying,1,
+aug_100000_2026-12-26_base_rotated,9,9,4,tilted,0,"Missed, regrasped, pushed the red piece out of the area it can grasp; side not recorded"
+aug_100000_2026-12-26_base_rotated,10,1,8,stand,1,
+aug_100000_2026-12-26_base_rotated,11,2,9,lying,1,
+aug_100000_2026-12-26_base_rotated,12,3,1,tilted,1,
+aug_100000_2026-12-26_base_rotated,13,4,2,stand,1,
+aug_100000_2026-12-26_base_rotated,14,5,3,lying,1,
+aug_100000_2026-12-26_base_rotated,15,6,4,tilted,1,
+aug_100000_2026-12-26_base_rotated,16,7,5,stand,1,
+aug_100000_2026-12-26_base_rotated,17,8,6,lying,1,
+aug_100000_2026-12-26_base_rotated,18,9,7,tilted,0,"Missed, regrasped, pushed the red piece out of the area it can grasp; side not recorded"
+aug_100000_2026-12-26_base_rotated,19,4,1,stand,1,
+aug_100000_2026-12-26_base_rotated,20,6,9,lying,0,"Missed, regrasped, pushed the red piece out of the area it can grasp; side not recorded"
