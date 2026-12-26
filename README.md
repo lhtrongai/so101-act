@@ -11,6 +11,11 @@ every step to the data, picture or script behind it. Training and control use
 *ACT policy on a real SO-101 arm: 20/20 successes on a fixed 20-trial test. Video: example runs
 from the test positions, at 4x speed ([real-time version](docs/demo_realtime.mp4)).*
 
+**Main lesson.** While collecting demonstrations, record the position of everything in the scene: table,
+camera, arm base, clamp. I did not write down where the table stood. It shifted before the first
+test, and much of the later work was spent finding out what had moved. The clamp of the arm was
+also loose, which made one 20-trial result impossible to interpret.
+
 ## Results
 
 | Session | Policy | Successes | Wilson 95% CI |
@@ -21,7 +26,8 @@ from the test positions, at 4x speed ([real-time version](docs/demo_realtime.mp4
 
 All three sessions use the same 20 start positions, fixed in advance ([protocol](docs/protocol.md)).
 Every scored trial is in [trials_pick_red.csv](results/trials_pick_red.csv). The sessions are not pooled,
-because the arm was mounted again between them or its base had moved.
+because the arm was mounted again between them or its base had moved. The CSV labels are explained in
+[results/README.md](results/README.md).
 
 ## The story
 
@@ -33,19 +39,24 @@ and 19. Several grasps in that session, failed or not, landed slightly to the ri
 *Evidence: the `100000_camera_shifted` rows and their notes in
 [trials_pick_red.csv](results/trials_pick_red.csv).*
 
-### 2. First suspect: the camera had moved
+### 2. First suspect: the table had moved
 
-The front camera was about 13-25 px away from where it stood during data collection.
+The table had shifted since data collection, and I had not recorded its position. In the front
+camera the whole scene now appeared about 13-25 px away from where the policy had learned to see it.
 
 ![The white square and the box appear twice in the overlay](docs/evidence/camera_shift_2026-11-13.jpg)
 
 Shifting the recorded front images by 20 px in software raised the base-joint error from 1.20 to
-2.25 degrees, so the policy does depend on the camera position. This makes the camera a suspect,
-not the proven cause.
+2.25 degrees, so the policy does depend on where the scene sits in the image. This makes the shift a
+suspect, not the proven cause. It has evidence against it too: with the camera view lined up with the
+recordings again, the policy passed the 3 trials that were scored, but looked worse in repeated informal
+tries, so that run was never finished.
 
 *Evidence: the picture above (saved in the night of 12 to 13 November; the exact hour of the test
 was not noted) and [offline_eval_original.txt](results/offline_eval_original.txt), produced by
-[offline_eval.py](src/so101_act/offline_eval.py) on 5 recorded training episodes.*
+[offline_eval.py](src/so101_act/offline_eval.py) on 5 recorded training episodes, and the 3 scored
+trials in [trials_camera_aligned_unfinished.csv](results/trials_camera_aligned_unfinished.csv). The
+informal tries were not logged.*
 
 ### 3. An attempt to fix it: image augmentation
 
@@ -72,7 +83,7 @@ the scored sessions.*
 
 ### 5. Base realigned, original policy as the control: 20/20
 
-I moved the arm base until it matched a picture from November, then ran the original policy, whose
+I moved the arm base until it matched a picture from November to within about 1 px, then ran the original policy, whose
 behaviour I already knew. It passed all 20 trials.
 
 ![Arm base in November, in December before the run, and both overlaid](docs/evidence/base_alignment_before_20of20.jpg)
@@ -98,7 +109,9 @@ original policy already does the task, so I kept it.
 ### 7. The fix that stays: check the base, not only the camera
 
 [base_check.py](src/so101_act/base_check.py) compares two points of the base plate with a reference
-picture, after lining up the wood grain of the table. On the pictures of that evening:
+picture, after lining up the wood grain of the table. I wrote it after both runs, so it did not guard them;
+this is what it says about the pictures saved that evening, compared with one taken before the
+20/20 run:
 
 | Picture | Tip moved | Corner moved | Verdict |
 |---|---|---|---|
@@ -116,7 +129,7 @@ PYTHONPATH=src python -m so101_act.base_check --ref docs/evidence/front_1849_bef
 
 ## What is still not known
 
-- **Why November gave 17/20 and December 20/20.** The camera shift and a loose clamp are both
+- **Why November gave 17/20 and December 20/20.** The shifted table and a loose clamp are both
   possible; so is chance, since the two intervals overlap. No picture shows the base during the
   November test.
 - **Whether augmentation helps or hurts on the real arm.** That needs both policies tested with the
@@ -130,7 +143,9 @@ PYTHONPATH=src python -m so101_act.base_check --ref docs/evidence/front_1849_bef
 - Low training loss is not success on the arm: keep several checkpoints and pick by real trials.
 - Measure the training bottleneck before choosing a GPU (`data_s` against `updt_s` in the log).
 - Look at every camera image before a session; indices change when cables are replugged.
-- Tape the tripod position and do not move the table between recording and evaluation.
+- Record the position of every object in the scene during data collection, with a reference picture
+  and marks on the table and floor: table, tripod, arm base, clamp, box and start square.
+- Do not move the table or the tripod between recording and evaluation.
 - Clamp the arm base at two points so it cannot turn, and compare a picture of the base with a
   reference before and after every block of trials.
 
@@ -142,6 +157,7 @@ PYTHONPATH=src python -m so101_act.base_check --ref docs/evidence/front_1849_bef
 | Cameras | front: Logitech C270 on a tripod; wrist: UVC module on the gripper; both 640x480 at 30 fps |
 | Dataset | 72 episodes, every ordered (red cell, black cell) pair once, 23,783 frames after trimming |
 | Policy | ACT, LeRobot defaults (chunk 100, ResNet18, both cameras, batch 8), 100k steps |
+| Downloads | [dataset](https://huggingface.co/datasets/tronghle/so101_pick_red_trimmed), [original policy](https://huggingface.co/tronghle/act_so101_pick_red), [policy with augmentation](https://huggingface.co/tronghle/act_so101_pick_red_aug) |
 | Training | one rented RTX 3090: 0.124 s/step, 3.5 h, about 2 USD |
 | LeRobot | commit `38b975c` (pinned for every machine) |
 
