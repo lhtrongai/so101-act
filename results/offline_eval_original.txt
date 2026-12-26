@@ -1,0 +1,4 @@
+mean |predicted - recorded| per joint (degrees; gripper on 0-100), and signed pan bias
+condition                 pan   lift  elbow  wflex  wroll   grip  pan bias   pan bias per episode
+as recorded              1.20   2.37   2.42   1.85   1.74   1.26     +0.10    -0.1  +0.4  +0.8  -0.6  -0.0
+front 20 px left         2.25   3.58   4.10   2.82   2.79   2.05     +0.03    +0.8  -1.4  +1.6  -0.4  -0.4

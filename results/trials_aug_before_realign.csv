@@ -1,0 +1,4 @@
+checkpoint,trial,red_cell,black_cell,red_pose,success,notes
+aug_2026-12-26_before_base_realign,1,1,5,stand,0,"Grasp missed the red piece sideways by a little, to the left as seen by the operator"
+aug_2026-12-26_before_base_realign,2,2,6,lying,1,
+aug_2026-12-26_before_base_realign,3,3,7,tilted,0,"Grasp missed the red piece sideways by a little, to the left as seen by the operator"
