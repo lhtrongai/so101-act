@@ -6,10 +6,10 @@ distractor. This repo tells what happened on the real arm, including what went w
 every step to the data, picture or script behind it. Training and control use
 [LeRobot](https://github.com/huggingface/lerobot).
 
-[![SO-101 arm picking the red hexagon and dropping it into the box, 4x speed](docs/demo_4x.webp)](docs/demo_realtime.mp4)
+[![SO-101 arm picking the red hexagon and dropping it into the box, 4x speed](docs/demo_4x.webp)](docs/demo_4x.mp4)
 
 *ACT policy on a real SO-101 arm: 20/20 successes on a fixed 20-trial test. Video: example runs
-from the test positions, at 4x speed ([real-time version](docs/demo_realtime.mp4)).*
+from the test positions, at 4x speed ([sharper copy](docs/demo_4x.mp4), [real-time version, 21 MB download](docs/demo_realtime.mp4?raw=true)).*
 
 **Main lesson.** While collecting demonstrations, record the position of everything in the scene: table,
 camera, arm base, clamp. I did not write down where the table stood. It shifted before the first
